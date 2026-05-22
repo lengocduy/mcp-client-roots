@@ -1,6 +1,6 @@
 # MCP Chat with File System Access
 
-MCP Chat is a command-line interface application that enables interactive chat capabilities with AI models through the Anthropic API. The application supports file system operations with controlled access to specified directories, video conversion capabilities, and extensible tool integrations via the MCP (Model Control Protocol) architecture.
+MCP Chat is a command-line interface application that enables interactive chat capabilities with AI models through the Anthropic API. The application supports file system operations with controlled access to specified directories, video conversion capabilities, and extensible tool integrations via the MCP (Model Control Protocol) architecture that leverages the core feature [Roots](https://modelcontextprotocol.io/specification/2025-11-25/client/roots) a standardized way for clients to expose filesystem to servers.
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ MCP Chat is a command-line interface application that enables interactive chat c
 
 _You must have FFmpeg already installed to convert a video file_. To install FFmpeg on MacOS run:
 
-```
+```bash
 brew install ffmpeg
 ```
 
@@ -26,7 +26,7 @@ cp .env.example .env
 
 1. Edit the `.env` file and set your environment variables:
 
-```
+```text
 CLAUDE_MODEL="claude-haiku-4-5"  # Or your preferred Claude model
 ANTHROPIC_API_KEY=""  # Enter your Anthropic API secret key
 ```
@@ -89,3 +89,19 @@ The video conversion tool uses FFmpeg to convert MP4 files to various formats:
 - Standard video formats: AVI, MOV, WebM, MKV
 - GIF conversion with optimized settings
 - Medium quality preset for balanced file size and quality
+
+## How Roots Works
+
+Here's how the workflow changes with roots:
+
+1. User asks to convert a video file
+2. Claude calls list_roots to see what directories it can access
+3. Claude calls read_dir on accessible directories to find the file
+4. Once found, Claude calls the conversion tool with the full path
+
+## Key Benefits
+
+- User-friendly - Users don't need to provide full file paths
+- Focused search - Claude only looks in approved directories, making file discovery faster
+- Security - Prevents accidental access to sensitive files outside approved areas
+- Flexibility - You can provide roots through tools or inject them directly into prompts
