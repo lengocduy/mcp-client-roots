@@ -24,10 +24,10 @@ brew install ffmpeg
 cp .env.example .env
 ```
 
-2. Edit the `.env` file and set your environment variables:
+1. Edit the `.env` file and set your environment variables:
 
 ```
-CLAUDE_MODEL="claude-sonnet-4-0"  # Or your preferred Claude model
+CLAUDE_MODEL="claude-haiku-4-5"  # Or your preferred Claude model
 ANTHROPIC_API_KEY=""  # Enter your Anthropic API secret key
 ```
 
@@ -43,13 +43,13 @@ ANTHROPIC_API_KEY=""  # Enter your Anthropic API secret key
 pip install uv
 ```
 
-2. Install dependencies:
+1. Install dependencies:
 
 ```bash
 uv sync
 ```
 
-3. Run the project
+1. Run the project
 
 When running the project, you must specify one or more root directories that the MCP server will have access to. Only files and directories within these roots can be accessed by the server.
 

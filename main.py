@@ -13,14 +13,12 @@ from core.cli import CliApp
 load_dotenv()
 
 # Anthropic Config
-claude_model = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-0")
+claude_model = os.getenv("CLAUDE_MODEL", "claude-haiku-4-5")
 anthropic_api_key = os.getenv("ANTHROPIC_API_KEY", "")
 
 
 assert claude_model, "Error: CLAUDE_MODEL cannot be empty. Update .env"
-assert anthropic_api_key, (
-    "Error: ANTHROPIC_API_KEY cannot be empty. Update .env"
-)
+assert anthropic_api_key, "Error: ANTHROPIC_API_KEY cannot be empty. Update .env"
 
 
 async def main():
@@ -38,9 +36,7 @@ async def main():
     async with AsyncExitStack() as stack:
         # Create the MCP client with the provided root directories
         doc_client = await stack.enter_async_context(
-            MCPClient(
-                command="uv", args=["run", "mcp_server.py"], roots=root_paths
-            )
+            MCPClient(command="uv", args=["run", "mcp_server.py"], roots=root_paths)
         )
         clients["doc_client"] = doc_client
 
